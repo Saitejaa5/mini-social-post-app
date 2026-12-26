@@ -1,14 +1,17 @@
+// dotenv MUST be the first import: in ES modules every static import below is
+// evaluated before any other line of this file runs. Loading .env here first
+// guarantees process.env is populated before any module (e.g. utils/cloudinary.js)
+// reads it at evaluation time.
+import 'dotenv/config';
+
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 
 import connectDB from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
 import postRoutes from './routes/postRoutes.js';
 import uploadRoutes from './routes/uploadRoutes.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
-
-dotenv.config();
 
 const app = express();
 

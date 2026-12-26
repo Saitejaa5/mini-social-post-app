@@ -64,6 +64,12 @@ const main = async () => {
       PORT: String(PORT),
       CLIENT_URL: 'http://localhost:5173',
       NODE_ENV: 'test',
+      // Blank these so dotenv cannot pull real credentials from backend/.env —
+      // this test asserts the "not configured" error path. dotenv never
+      // overrides variables that already exist in process.env.
+      CLOUDINARY_CLOUD_NAME: '',
+      CLOUDINARY_API_KEY: '',
+      CLOUDINARY_API_SECRET: '',
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
